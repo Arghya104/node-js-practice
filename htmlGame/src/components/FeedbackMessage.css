@@ -1,0 +1,121 @@
+.feedback-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+  padding: 18px 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25),
+              0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 3000;
+  animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 90%;
+  min-width: 280px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateX(-50%) translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+.feedback-message.success {
+  border-left: 4px solid #4CAF50;
+  box-shadow: 0 8px 32px rgba(76, 175, 80, 0.3),
+              0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.feedback-message.error {
+  border-left: 4px solid #e74c3c;
+  box-shadow: 0 8px 32px rgba(231, 76, 60, 0.3),
+              0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.feedback-message.info {
+  border-left: 4px solid #3498db;
+  box-shadow: 0 8px 32px rgba(52, 152, 219, 0.3),
+              0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.feedback-icon {
+  font-size: 1.4rem;
+  font-weight: bold;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.feedback-message.success .feedback-icon {
+  color: #fff;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+}
+
+.feedback-message.error .feedback-icon {
+  color: #fff;
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.feedback-message.info .feedback-icon {
+  color: #fff;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.feedback-text {
+  flex: 1;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.feedback-close {
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  font-size: 1.5rem;
+  color: #999;
+  cursor: pointer;
+  padding: 4px 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.feedback-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #333;
+  transform: rotate(90deg);
+}
+
+@media (max-width: 768px) {
+  .feedback-message {
+    top: 10px;
+    padding: 12px 15px;
+    min-width: 200px;
+  }
+
+  .feedback-text {
+    font-size: 0.85rem;
+  }
+}
+
